@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A special interactive birthday wishing website for Shishira! Happy Birthday, Shishira!">
+  <title>Happy Birthday Shishira! 🎉</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Interactive Background Canvas -->
+  <canvas id="balloon-canvas"></canvas>
+
+  <!-- Background Music Element -->
+  <audio id="bg-music" src="music.mp3" loop></audio>
+
+  <!-- Floating Audio Controller -->
+  <button id="music-toggle" aria-label="Toggle background music" class="music-btn muted">
+    <div class="music-icon-wrapper">
+      <svg class="music-icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <div class="sound-waves">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </button>
+
+  <!-- Glassmorphic Header / Navigation -->
+  <header class="header">
+    <div class="logo">Shishira's Day 🌟</div>
+    <nav class="nav">
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#gift" class="nav-link">Unwrap Gift</a>
+      <a href="#gallery" class="nav-link">Memories</a>
+      <a href="#guestbook" class="nav-link">Wish Wall</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="badge animate-pop">✨ Celebrations Are Live! ✨</div>
+        <h1 class="hero-title animate-glow">
+          Happy Birthday,<br><span class="highlight-text">Shishira! 🎉</span>
+        </h1>
+        <p class="hero-subtitle">Wishing you a day filled with laughter, love, and infinite joy.</p>
+        
+        <!-- Live Countdown Timer -->
+        <div class="countdown-container glass-card">
+          <h2 class="countdown-label">Counting Down To The Magic ⏳</h2>
+          <div class="countdown-timer" id="countdown">
+            <div class="timer-box">
+              <span class="timer-number" id="days">00</span>
+              <span class="timer-text">Days</span>
+            </div>
+            <div class="timer-box">
+              <span class="timer-number" id="hours">00</span>
+              <span class="timer-text">Hours</span>
+            </div>
+            <div class="timer-box">
+              <span class="timer-number" id="minutes">00</span>
+              <span class="timer-text">Minutes</span>
+            </div>
+            <div class="timer-box">
+              <span class="timer-number" id="seconds">00</span>
+              <span class="timer-text">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#gift" class="cta-button">Unwrap Your Gift 🎁</a>
+      </div>
+      <div class="scroll-indicator">
+        <span class="mouse-wheel"></span>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Virtual Gift Section -->
+    <section id="gift" class="gift-section">
+      <div class="section-header">
+        <span class="section-tagline">A Surprise Awaits</span>
+        <h2 class="section-title">Tap to Unwrap 🎁</h2>
+        <p class="section-desc">We prepared a little something special just for you. Go ahead, open it!</p>
+      </div>
+
+      <div class="gift-container">
+        <!-- The Interactive 3D Gift Box -->
+        <div class="gift-box-wrapper" id="gift-box-trigger">
+          <div class="sparkles-container"></div>
+          <div class="gift-box">
+            <div class="gift-lid">
+              <div class="gift-ribbon-lid-v"></div>
+              <div class="gift-ribbon-lid-h"></div>
+              <div class="gift-bow"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-body-v"></div>
+              <div class="gift-ribbon-body-h"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Revealed Card / Letter -->
+        <div class="letter-card glass-card hidden" id="birthday-letter">
+          <div class="letter-inner">
+            <div class="letter-header">
+              <span class="stamp">🎂</span>
+              <h3>Dear Shishira,</h3>
+            </div>
+            <div class="letter-body">
+              <p id="typed-message"></p>
+            </div>
+            <div class="letter-footer">
+              <p>With lots of love,</p>
+              <span class="signature">Everyone Who Cherishes You ❤️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Photo Gallery Section -->
+    <section id="gallery" class="gallery-section">
+      <div class="section-header">
+        <span class="section-tagline">Beautiful Moments</span>
+        <h2 class="section-title">Memories With You 📸</h2>
+        <p class="section-desc">A snapshot of the wonderful memories we share, frozen in time.</p>
+      </div>
+
+      <!-- Polaroid Memory Grid -->
+      <div class="polaroid-grid">
+        <div class="polaroid-card animate-scroll">
+          <div class="polaroid-image-wrapper">
+            <img src="images/photo1.jpg?v=2" alt="Shishira's childhood photo">
+          </div>
+          <div class="polaroid-caption">Little Shishira 🧸</div>
+        </div>
+
+        <div class="polaroid-card animate-scroll delay-1">
+          <div class="polaroid-image-wrapper">
+            <img src="images/photo2.jpg?v=2" alt="Shishira wearing sunglasses">
+          </div>
+          <div class="polaroid-caption">Cool & Trendy Vibes 😎</div>
+        </div>
+
+        <div class="polaroid-card animate-scroll delay-2">
+          <div class="polaroid-image-wrapper">
+            <img src="images/photo3.png?v=2" alt="Shishira in red traditional outfit">
+          </div>
+          <div class="polaroid-caption">Grace & Elegance ✨</div>
+        </div>
+
+        <div class="polaroid-card animate-scroll delay-3">
+          <div class="polaroid-image-wrapper">
+            <img src="images/photo4.png?v=2" alt="Shishira with bunny filter">
+          </div>
+          <div class="polaroid-caption">Sweet & Playful 🌸</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Digital Wish Wall / Guestbook -->
+    <section id="guestbook" class="guestbook-section">
+      <div class="section-header">
+        <span class="section-tagline">Leave Your Love</span>
+        <h2 class="section-title">The Wish Wall ✨</h2>
+        <p class="section-desc">Drop a sweet note, share a memory, or leave your birthday wishes for Shishira below!</p>
+      </div>
+
+      <div class="guestbook-container">
+        <!-- Form Column -->
+        <div class="guestbook-form-wrapper glass-card">
+          <form id="wish-form">
+            <div class="form-group">
+              <label for="guest-name">Your Name</label>
+              <input type="text" id="guest-name" required placeholder="e.g., Emily Carter" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="guest-message">Birthday Message</label>
+              <textarea id="guest-message" required placeholder="Write a sweet birthday wish for Shishira..." rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Select Sticky Note Theme</label>
+              <div class="sticky-color-picker">
+                <label class="color-option pin-pink active">
+                  <input type="radio" name="note-color" value="pink" checked>
+                  <span style="background-color: var(--pastel-pink);"></span>
+                </label>
+                <label class="color-option pin-gold">
+                  <input type="radio" name="note-color" value="gold">
+                  <span style="background-color: var(--accent-gold);"></span>
+                </label>
+                <label class="color-option pin-purple">
+                  <input type="radio" name="note-color" value="purple">
+                  <span style="background-color: var(--pastel-purple);"></span>
+                </label>
+                <label class="color-option pin-blue">
+                  <input type="radio" name="note-color" value="blue">
+                  <span style="background-color: var(--pastel-blue);"></span>
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="submit-btn">Post My Wish 🌟</button>
+          </form>
+        </div>
+
+        <!-- Bulletin Board Column -->
+        <div class="wish-board-wrapper">
+          <div class="board-header">
+            <h3>Virtual Noticeboard</h3>
+            <span class="board-count" id="board-count">0 wishes posted</span>
+          </div>
+          <div class="wish-board" id="wish-board">
+            <!-- Dynamically populated sticky notes will appear here -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with 💖 for Shishira on her Birthday. May all your dreams take flight.</p>
+    <p class="copyright">&copy; 2026 Celebration Hub. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js?v=2"></script>
+</body>
+</html>
